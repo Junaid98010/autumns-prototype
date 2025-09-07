@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTUMN - Dating for Introverts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --autumn-primary: #D2691E;
+            --autumn-secondary: #CD853F;
+            --autumn-accent: #DEB887;
+            --autumn-dark: #8B4513;
+            --autumn-light: #FAEBD7;
+            --autumn-gold: #FFD700;
+            --autumn-orange: #FF8C00;
+            --text-primary: #4A4A4A;
+            --text-secondary: #6B6B6B;
+            --shadow: rgba(139, 69, 19, 0.1);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #FAEBD7 0%, #FFE4B5 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fallLeaf {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .leaf {
+            position: fixed;
+            color: var(--autumn-orange);
+            font-size: 20px;
+            animation: fallLeaf 10s infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .leaf:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .leaf:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .leaf:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .leaf:nth-child(4) { left: 70%; animation-delay: 6s; }
+        .leaf:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+        /* App Container */
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px var(--shadow);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            background: linear-gradient(180deg, var(--autumn-primary) 0%, var(--autumn-secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .app-title {
+            font-size: 36px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--autumn-primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--autumn-primary);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, var(--autumn-primary), var(--autumn-secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .header h2 {
+            font-size: 24px;
+        }
+
+        .header-icon {
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .header-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Onboarding */
+        .onboarding-content {
+            padding: 30px;
+        }
+
+        .question-card {
+            background: var(--autumn-light);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .question-card h3 {
+            color: var(--autumn-dark);
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--autumn-accent);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--autumn-primary);
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .interest-tag {
+            padding: 10px;
+            background: white;
+            border: 2px solid var(--autumn-accent);
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .interest-tag.selected {
+            background: var(--autumn-primary);
+            color: white;
+            border-color: var(--autumn-primary);
+        }
+
+        /* AutumnBot */
+        .autumnbot-intro {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .bot-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--autumn-orange), var(--autumn-gold));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .bot-message {
+            background: var(--autumn-light);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .bot-message:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--autumn-light);
+        }
+
+        /* Matches */
+        .matches-container {
+            padding: 20px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .match-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .match-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--autumn-accent), var(--autumn-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .match-info h3 {
+            color: var(--autumn-dark);
+            margin-bottom: 5px;
+        }
+
+        .match-info p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .shared-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .shared-tag {
+            background: var(--autumn-light);
+            color: var(--autumn-dark);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .icebreakers {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--autumn-accent);
+        }
+
+        .icebreaker-option {
+            background: linear-gradient(90deg, var(--autumn-light), white);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            border: 1px solid transparent;
+        }
+
+        .icebreaker-option:hover {
+            border-color: var(--autumn-primary);
+            transform: translateX(5px);
+        }
+
+        /* Chat */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--autumn-primary), var(--autumn-secondary));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23FAEBD7"/><circle cx="50" cy="50" r="40" fill="%23FFE4B5" opacity="0.3"/></svg>');
+        }
+
+        .message {
+            margin: 10px 0;
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        .message.sent {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.received .message-bubble {
+            background: white;
+            color: var(--text-primary);
+            box-shadow: 0 2px 5px var(--shadow);
+        }
+
+        .message.sent .message-bubble {
+            background: var(--autumn-primary);
+            color: white;
+        }
+
+        .bot-suggestion {
+            background: var(--autumn-gold);
+            color: var(--autumn-dark);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 10px auto;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .bot-suggestion:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid var(--autumn-accent);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--autumn-accent);
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--autumn-primary);
+        }
+
+        .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--autumn-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .autumnbot-helper {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--autumn-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px var(--shadow);
+            animation: float 3s ease-in-out infinite;
+            z-index: 100;
+        }
+
+        /* Date Prep */
+        .date-prep-container {
+            padding: 20px;
+        }
+
+        .prep-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .prep-card h3 {
+            color: var(--autumn-dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-list {
+            list-style: none;
+        }
+
+        .tip-list li {
+            padding: 10px;
+            margin: 8px 0;
+            background: var(--autumn-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--autumn-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .visual-guide {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .guide-item {
+            background: linear-gradient(135deg, var(--autumn-light), white);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .guide-item:hover {
+            transform: scale(1.05);
+        }
+
+        .guide-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .guide-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Reflection */
+        .reflection-container {
+            padding: 30px;
+        }
+
+        .mood-selector {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .mood-option {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mood-option:hover {
+            transform: scale(1.1);
+        }
+
+        .mood-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+
+        .journal-area {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid var(--autumn-accent);
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            background: var(--autumn-light);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-top: 1px solid var(--autumn-accent);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -2px 10px var(--shadow);
+            z-index: 100;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-item.active {
+            color: var(--autumn-primary);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+        }
+
+        /* Quiet Mode */
+        .quiet-mode-banner {
+            background: linear-gradient(90deg, var(--autumn-gold), var(--autumn-orange));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px var(--shadow);
+        }
+
+        .quiet-mode-banner p {
+            margin-bottom: 10px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--autumn-accent);
+            border-radius: 50%;
+            border-top-color: var(--autumn-primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-container {
+                max-width: 100%;
+            }
+            
+            .interests-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling Leaves Animation -->
+    <div class="leaf">🍂</div>
+    <div class="leaf">🍁</div>
+    <div class="leaf">🍂</div>
+    <div class="leaf">🍁</div>
+    <div class="leaf">🍂</div>
+
+    <div class="app-container">
+        <!-- Welcome Screen -->
+        <div class="screen welcome-screen active" id="welcomeScreen">
+            <div class="logo">🍂</div>
+            <h1 class="app-title">AUTUMN</h1>
+            <p class="tagline">Your Guide to Confident Connections</p>
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px;">Feel at home, even in a new conversation</p>
+            <button class="btn btn-primary" onclick="showScreen('onboardingScreen')">Get Started</button>
+            <button class="btn btn-secondary" onclick="showScreen('loginScreen')">I have an account</button>
+        </div>
+
+        <!-- Onboarding Screen -->
+        <div class="screen" id="onboardingScreen">
+            <div class="header">
+                <span class="header-icon" onclick="showScreen('welcomeScreen')">←</span>
+                <h2>Create Your Profile</h2>
+                <span class="header-icon">🍂</span>
+            </div>
+            <div class="onboarding-content">
+                <div class="question-card">
+                    <h3>Let's get to know you ✨</h3>
+                    <div class="input-group">
+                        <label>What's your name?</label>
+                        <input type="text" id="userName" placeholder="Enter your first name">
+                    </div>
+                    <div class="input-group">
+                        <label>What makes you feel most comfortable around someone?</label>
+                        <textarea rows="3" placeholder="E.g., When they listen without judgment..."></textarea>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3>Your Interests 🎨</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 10px;">Select what brings you joy:</p>
+                    <div class="interests-grid">
+                        <div class="interest-tag" onclick="toggleInterest(this)">📚 Reading</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">☕ Coffee</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">🎨 Art</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">🎵 Music</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">🌿 Nature</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">🎮 Gaming</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">✍️ Writing</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">🧘 Yoga</div>
+                        <div class="interest-tag" onclick="toggleInterest(this)">📷 Photography</div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <h3>Your Ideal Cozy Date 🕯️</h3>
+                    <div class="input-group">
+                        <select>
+                            <option>Quiet café with soft jazz</option>
+                            <option>Art gallery exploration</option>
+                            <option>Nature walk in the park</option>
+                            <option>Bookstore browsing</option>
+                            <option>Home movie night</option>
+                            <option>Cooking together</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; background: var(--autumn-primary); color: white;" onclick="showScreen('autumnbotScreen')">
+                    Continue to Meet AutumnBot 🍂
+                </button>
+            </div>
+        </div>
+
+        <!-- AutumnBot Introduction -->
+        <div class="screen" id="autumnbotScreen">
+            <div class="header">
+                <span class="header-icon" onclick="showScreen('onboardingScreen')">←</span>
+                <h2>Meet AutumnBot</h2>
+                <span class="header-icon">🤖</span>
+            </div>
+            <div class="autumnbot-intro">
+                <div class="bot-avatar">🍂</div>
+                <h2 style="color: var(--autumn-dark); margin-bottom: 10px;">Hello! I'm AutumnBot</h2>
+                <p style="color: var(--text-secondary);">Your personal conversation companion</p>
+                
+                <div class="bot-message">
+                    <p>Hey there! 👋 I'm here to help you feel confident while connecting with others. Here's how I can support you:</p>
+                </div>
+
+                <div style="display: grid; gap: 15px; margin: 20px 0;">
+                    <div class="prep-card" style="padding: 15px;">
+                        <h4 style="color: var(--autumn-dark);">💬 Conversation Starters</h4>
+                        <p style="font-size: 14px; color: var(--text-secondary);">I'll suggest thoughtful icebreakers based on shared interests</p>
+                    </div>
+                    <div class="prep-card" style="padding: 15px;">
+                        <h4 style="color: var(--autumn-dark);">🎯 Real-time Help</h4>
+                        <p style="font-size: 14px; color: var(--text-secondary);">Stuck in a chat? I'll gently nudge with conversation ideas</p>
+                    </div>
+                    <div class="prep-card" style="padding: 15px;">
+                        <h4 style="color: var(--autumn-dark);">🌟 Date Preparation</h4>
+                        <p style="font-size: 14px; color: var(--text-secondary);">Visual guides and tips to help you feel ready</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; background: var(--autumn-primary); color: white;" onclick="showScreen('matchesScreen')">
+                    Let's Find Your Matches! 💫
+                </button>
+            </div>
+        </div>
+
+        <!-- Matches Screen -->
+        <div class="screen" id="matchesScreen">
+            <div class="header">
+                <h2>Today's Matches</h2>
+                <span class="header-icon" onclick="toggleQuietMode()">🔕</span>
+            </div>
+            
+            <div id="quietModeBanner" style="display: none;">
+                <div class="quiet-mode-banner">
+                    <p>🍂 Quiet Mode Active</p>
+                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;" onclick="toggleQuietMode()">Resume Matching</button>
+                </div>
+            </div>
+
+            <div class="matches-container">
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">
+                    3 curated matches based on your interests
+                </p>
+
+                <!-- Match 1 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-avatar">👩</div>
+                        <div class="match-info">
+                            <h3>Riya</h3>
+                            <p>82% compatibility</p>
+                        </div>
+                    </div>
+                    <div class="shared-interests">
+                        <span class="shared-tag">📚 Reading</span>
+                        <span class="shared-tag">☕ Coffee</span>
+                        <span class="shared-tag">🎵 Jazz Music</span>
+                        <span class="shared-tag">✍️ Poetry</span>
+                    </div>
+                    <div class="icebreakers">
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">
+                            🍂 AutumnBot suggests:
+                        </p>
+                        <div class="icebreaker-option" onclick="startChat('Riya', this.textContent)">
+                            "Hey! I noticed we both love poetry and rainy days. What's your favorite poem that captures that cozy feeling?"
+                        </div>
+                        <div class="icebreaker-option" onclick="startChat('Riya', this.textContent)">
+                            "If we were to spend a perfect autumn day doing absolutely nothing productive, what would that look like for you?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match 2 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-avatar">👨</div>
+                        <div class="match-info">
+                            <h3>Arjun</h3>
+                            <p>75% compatibility</p>
+                        </div>
+                    </div>
+                    <div class="shared-interests">
+                        <span class="shared-tag">🎮 Gaming</span>
+                        <span class="shared-tag">📷 Photography</span>
+                        <span class="shared-tag">🌿 Nature</span>
+                        <span class="shared-tag">☕ Coffee</span>
+                    </div>
+                    <div class="icebreakers">
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">
+                            🍂 AutumnBot suggests:
+                        </p>
+                        <div class="icebreaker-option" onclick="startChat('Arjun', this.textContent)">
+                            "Hi! I see you're into photography. What's the most peaceful moment you've ever captured through your lens?"
+                        </div>
+                        <div class="icebreaker-option" onclick="startChat('Arjun', this.textContent)">
+                            "Fellow gamer here! What's your go-to cozy game when you need to unwind after a long day?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match 3 -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-avatar">👩</div>
+                        <div class="match-info">
+                            <h3>Priya</h3>
+                            <p>78% compatibility</p>
+                        </div>
+                    </div>
+                    <div class="shared-interests">
+                        <span class="shared-tag">🎨 Art</span>
+                        <span class="shared-tag">🧘 Yoga</span>
+                        <span class="shared-tag">📚 Reading</span>
+                        <span class="shared-tag">🌿 Nature</span>
+                    </div>
+                    <div class="icebreakers">
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">
+                            🍂 AutumnBot suggests:
+                        </p>
+                        <div class="icebreaker-option" onclick="startChat('Priya', this.textContent)">
+                            "Hello! Your interest in art and yoga caught my eye. Do you find they complement each other in bringing you peace?"
+                        </div>
+                        <div class="icebreaker-option" onclick="startChat('Priya', this.textContent)">
+                            "Hi Priya! What book are you currently reading that's giving you all the cozy autumn vibes?"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Screen -->
+        <div class="screen" id="chatScreen">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <span class="header-icon" onclick="showScreen('matchesScreen')">←</span>
+                    <div style="flex: 1; margin: 0 15px;">
+                        <h3 id="chatPartnerName">Riya</h3>
+                        <p style="font-size: 12px; opacity: 0.9;">Active now</p>
+                    </div>
+                    <span class="header-icon" onclick="showScreen('datePrepScreen')">📅</span>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+                    <button class="send-btn" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+
+            <div class="autumnbot-helper" onclick="showBotSuggestion()">
+                🍂
+            </div>
+        </div>
+
+        <!-- Date Prep Screen -->
+        <div class="screen" id="datePrepScreen">
+            <div class="header">
+                <span class="header-icon" onclick="showScreen('chatScreen')">←</span>
+                <h2>Date Preparation</h2>
+                <span class="header-icon">💫</span>
+            </div>
+
+            <div class="date-prep-container">
+                <div class="prep-card">
+                    <h3>📍 Introvert-Friendly Date Spots Near You</h3>
+                    <ul class="tip-list">
+                        <li>
+                            <span class="tip-icon">☕</span>
+                            <div>
+                                <strong>The Quiet Bean Café</strong><br>
+                                <small style="color: var(--text-secondary);">Soft music, cozy corners, perfect for conversation</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="tip-icon">🎨</span>
+                            <div>
+                                <strong>Autumn Art Gallery</strong><br>
+                                <small style="color: var(--text-secondary);">Peaceful atmosphere, great conversation starters</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="tip-icon">🌳</span>
+                            <div>
+                                <strong>Riverside Park</strong><br>
+                                <small style="color: var(--text-secondary);">Nature walks, benches for sitting and talking</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="prep-card">
+                    <h3>💬 Conversation Topics You Both Enjoy</h3>
+                    <div class="shared-interests" style="margin-top: 10px;">
+                        <span class="shared-tag">📚 Favorite books</span>
+                        <span class="shared-tag">☕ Coffee preferences</span>
+                        <span class="shared-tag">🎵 Music that moves you</span>
+                        <span class="shared-tag">✍️ Creative writing</span>
+                        <span class="shared-tag">🌍 Travel dreams</span>
+                    </div>
+                </div>
+
+                <div class="prep-card">
+                    <h3>🌟 Visual Guide for Confidence</h3>
+                    <div class="visual-guide">
+                        <div class="guide-item">
+                            <div class="guide-icon">👁️</div>
+                            <div class="guide-text">Gentle eye contact<br>Look, smile, look away</div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">😊</div>
+                            <div class="guide-text">Natural smiling<br>When something resonates</div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">🤲</div>
+                            <div class="guide-text">Open body language<br>Relaxed shoulders</div>
+                        </div>
+                        <div class="guide-item">
+                            <div class="guide-icon">⏸️</div>
+                            <div class="guide-text">Embrace pauses<br>Silence is okay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prep-card">
+                    <h3>🍂 AutumnBot's Pre-Date Reminders</h3>
+                    <ul class="tip-list">
+                        <li>
+                            <span class="tip-icon">💚</span>
+                            <span>They matched with you because they like who you are</span>
+                        </li>
+                        <li>
+                            <span class="tip-icon">🌟</span>
+                            <span>It's okay to be nervous - they probably are too!</span>
+                        </li>
+                        <li>
+                            <span class="tip-icon">🎯</span>
+                            <span>Focus on having a nice time, not being perfect</span>
+                        </li>
+                        <li>
+                            <span class="tip-icon">🛡️</span>
+                            <span>You can always leave if you're uncomfortable</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reflection Screen -->
+        <div class="screen" id="reflectionScreen">
+            <div class="header">
+                <span class="header-icon" onclick="showScreen('matchesScreen')">←</span>
+                <h2>Post-Date Reflection</h2>
+                <span class="header-icon">📝</span>
+            </div>
+
+            <div class="reflection-container">
+                <div class="prep-card">
+                    <h3>How did it go?</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">Take a moment to check in with yourself</p>
+                    
+                    <div class="mood-selector">
+                        <div class="mood-option" onclick="selectMood(this, 'amazing')">
+                            <div class="mood-icon">😊</div>
+                            <small>Amazing!</small>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'good')">
+                            <div class="mood-icon">🙂</div>
+                            <small>Pretty good</small>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'okay')">
+                            <div class="mood-icon">😐</div>
+                            <small>It was okay</small>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'awkward')">
+                            <div class="mood-icon">😅</div>
+                            <small>Bit awkward</small>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'difficult')">
+                            <div class="mood-icon">😔</div>
+                            <small>Difficult</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prep-card">
+                    <h3>Your thoughts (private journal)</h3>
+                    <textarea class="journal-area" placeholder="How do you feel? What went well? What would you do differently? This is just for you..."></textarea>
+                </div>
+
+                <div class="prep-card">
+                    <h3>Would you like to meet again?</h3>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="btn btn-primary" style="flex: 1; background: var(--autumn-primary); color: white;">
+                            Yes, I'd love to! 💚
+                        </button>
+                        <button class="btn btn-secondary" style="flex: 1; border-color: var(--autumn-accent); color: var(--autumn-dark);">
+                            Need time to think 🤔
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bot-message" style="margin-top: 20px;">
+                    <p>🍂 Remember: Every interaction is a chance to learn and grow. Be proud of yourself for putting yourself out there!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="bottomNav" style="display: none;">
+            <div class="nav-item active" onclick="navigateTo('matchesScreen')">
+                <div class="nav-icon">🏠</div>
+                <div class="nav-label">Matches</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('chatScreen')">
+                <div class="nav-icon">💬</div>
+                <div class="nav-label">Chats</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('datePrepScreen')">
+                <div class="nav-icon">📅</div>
+                <div class="nav-label">Prep</div>
+            </div>
+            <div class="nav-item" onclick="navigateTo('reflectionScreen')">
+                <div class="nav-icon">📝</div>
+                <div class="nav-label">Reflect</div>
+            </div>
+            <div class="nav-item" onclick="showProfile()">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Profile</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Screen Navigation
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            // Show bottom nav after onboarding
+            if (screenId === 'matchesScreen' || screenId === 'chatScreen' || 
+                screenId === 'datePrepScreen' || screenId === 'reflectionScreen') {
+                document.getElementById('bottomNav').style.display = 'flex';
+            } else {
+                document.getElementById('bottomNav').style.display = 'none';
+            }
+        }
+
+        function navigateTo(screenId) {
+            showScreen(screenId);
+            // Update active nav item
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        // Interest Selection
+        function toggleInterest(element) {
+            element.classList.toggle('selected');
+        }
+
+        // Quiet Mode
+        let quietMode = false;
+        function toggleQuietMode() {
+            quietMode = !quietMode;
+            const banner = document.getElementById('quietModeBanner');
+            banner.style.display = quietMode ? 'block' : 'none';
+        }
+
+        // Chat Functions
+        let currentChat = [];
+        let botSuggestions = [
+            "What's been the highlight of your week so far?",
+            "If you could have dinner with any author, who would it be?",
+            "What's a small thing that never fails to make you smile?",
+            "What's your favorite way to spend a rainy afternoon?",
+            "If your mood was a season today, what would it be and why?",
+            "What's something you've always wanted to learn but haven't yet?",
+            "What's your go-to comfort food when you need a pick-me-up?",
+            "If you could live in any fictional world, which would you choose?"
+        ];
+
+        function startChat(partnerName, message) {
+            document.getElementById('chatPartnerName').textContent = partnerName;
+            showScreen('chatScreen');
+            
+            // Clear previous chat
+            currentChat = [];
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            
+            // Add initial message
+            setTimeout(() => {
+                addMessage(message, 'sent');
+                setTimeout(() => {
+                    addMessage("Hi! That's such a thoughtful question. I love how autumn makes everything feel cozy and reflective...", 'received');
+                    setTimeout(() => {
+                        showBotHint();
+                    }, 2000);
+                }, 1500);
+            }, 500);
+        }
+
+        function addMessage(text, type) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                addMessage(message, 'sent');
+                input.value = '';
+                
+                // Simulate response
+                setTimeout(() => {
+                    const responses = [
+                        "That's really interesting! I feel the same way sometimes.",
+                        "I never thought about it like that before. Tell me more!",
+                        "You have such a unique perspective on things.",
+                        "That resonates with me so much. It's nice to find someone who understands."
+                    ];
+                    addMessage(responses[Math.floor(Math.random() * responses.length)], 'received');
+                }, 1500);
+            }
+        }
+
+        function showBotHint() {
+            const chatMessages = document.getElementById('chatMessages');
+            const hintDiv = document.createElement('div');
+            hintDiv.style.textAlign = 'center';
+            hintDiv.style.margin = '10px';
+            hintDiv.innerHTML = `<span class="bot-suggestion" onclick="useBotSuggestion(this)">💭 Need a conversation idea?</span>`;
+            chatMessages.appendChild(hintDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showBotSuggestion() {
+            const suggestion = botSuggestions[Math.floor(Math.random() * botSuggestions.length)];
+            const chatMessages = document.getElementById('chatMessages');
+            const suggestionDiv = document.createElement('div');
+            suggestionDiv.style.textAlign = 'center';
+            suggestionDiv.style.margin = '10px';
+            suggestionDiv.innerHTML = `
+                <div style="background: var(--autumn-light); padding: 15px; border-radius: 15px; margin: 10px;">
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">🍂 AutumnBot suggests asking:</p>
+                    <p style="color: var(--autumn-dark); cursor: pointer;" onclick="document.getElementById('chatInput').value='${suggestion}'; this.parentElement.parentElement.remove();">
+                        "${suggestion}"
+                    </p>
+                </div>
+            `;
+            chatMessages.appendChild(suggestionDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function useBotSuggestion(element) {
+            showBotSuggestion();
+            element.remove();
+        }
+
+        // Mood Selection
+        function selectMood(element, mood) {
+            document.querySelectorAll('.mood-option').forEach(option => {
+                option.style.opacity = '0.5';
+            });
+            element.style.opacity = '1';
+            element.style.transform = 'scale(1.2)';
+        }
+
+        // Profile placeholder
+        function showProfile() {
+            alert('Profile settings coming soon! 🍂');
+        }
+
+        // Enter key to send message
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+
+        // Simulate real-time notifications
+        setTimeout(() => {
+            if (document.getElementById('matchesScreen').classList.contains('active')) {
+                // Could add a notification badge here
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
